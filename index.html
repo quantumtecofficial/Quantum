@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantum AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --background: 248 250 252; /* slate-50 */
+        --foreground: 15 23 42; /* slate-900 */
+        --card: 255 255 255;
+        --card-foreground: 15 23 42;
+        --popover: 255 255 255;
+        --popover-foreground: 15 23 42;
+        --primary: 14 165 233; /* sky-500 */
+        --primary-foreground: 248 250 252; /* slate-50 */
+        --secondary: 241 245 249; /* slate-100 */
+        --secondary-foreground: 15 23 42;
+        --muted: 241 245 249;
+        --muted-foreground: 100 116 139; /* slate-500 */
+        --accent: 226 232 240; /* slate-200 */
+        --accent-foreground: 15 23 42;
+        --destructive: 239 68 68; /* red-500 */
+        --destructive-foreground: 248 250 252;
+        --border: 226 232 240; /* slate-200 */
+        --input: 226 232 240;
+        --ring: 14 165 233;
+        --radius: 0.75rem;
+      }
+      .dark {
+        --background: 15 23 42; /* slate-900 */
+        --foreground: 241 245 249; /* slate-100 */
+        --card: 30 41 59; /* slate-800 */
+        --card-foreground: 241 245 249;
+        --popover: 15 23 42;
+        --popover-foreground: 241 245 249;
+        --primary: 56 189 248; /* sky-400 */
+        --primary-foreground: 15 23 42;
+        --secondary: 51 65 85; /* slate-700 */
+        --secondary-foreground: 241 245 249;
+        --muted: 51 65 85;
+        --muted-foreground: 148 163 184; /* slate-400 */
+        --accent: 51 65 85;
+        --accent-foreground: 241 245 249;
+        --destructive: 220 38 38; /* red-600 */
+        --destructive-foreground: 241 245 249;
+        --border: 51 65 85;
+        --input: 51 65 85;
+        --ring: 56 189 248;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: rgb(var(--background));
+        color: rgb(var(--foreground));
+        -webkit-tap-highlight-color: transparent;
+      }
+      
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(var(--foreground), 0.2);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(var(--foreground), 0.3);
+      }
+      
+      /* Image Preview Carousel Scrollbar */
+      .image-preview-scrollbar::-webkit-scrollbar {
+        height: 4px;
+      }
+      .image-preview-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .image-preview-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(var(--muted-foreground), 0.4);
+        border-radius: 2px;
+      }
+      .image-preview-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(var(--muted-foreground), 0.6);
+      }
+
+      /* Search highlight style */
+      mark {
+        background-color: #fef08a; /* yellow-200 */
+        color: #713f12; /* amber-900 */
+        padding: 1px 2px;
+        border-radius: 3px;
+      }
+
+      @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+      .animate-fade-in { animation: fade-in 0.3s ease-in-out forwards; }
+      @keyframes fade-in-slide-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      .animate-fade-in-slide-up { animation: fade-in-slide-up 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+      @keyframes slide-in-up { from { transform: translateY(100%); opacity: 0.8; } to { transform: translateY(0); opacity: 1; } }
+      .animate-slide-in-up { animation: slide-in-up 0.3s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+      @keyframes switch-persona { 0% { transform: scale(0.8) rotate(-10deg); opacity: 0; } 70% { transform: scale(1.05) rotate(5deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+      .animate-switch-persona { animation: switch-persona 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+      @keyframes pulse-glow { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--primary), 0.5); } 50% { transform: scale(1.05); box-shadow: 0 0 40px 20px rgba(var(--primary), 0); } }
+      .animate-pulse-glow { animation: pulse-glow 2s infinite ease-in-out; }
+      @keyframes slide-down-fade-in { from { opacity: 0; transform: translate(-50%, -20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+      .animate-slide-down-fade-in { animation: slide-down-fade-in 0.3s ease-out forwards; }
+      @keyframes fade-in-slide-left { from { opacity: 0; transform: translateX(-15px); } to { opacity: 1; transform: translateX(0); } }
+      .animate-fade-in-slide-left { animation: fade-in-slide-left 0.4s ease-out forwards; }
+      @keyframes fade-in-slide-right { from { opacity: 0; transform: translateX(15px); } to { opacity: 1; transform: translateX(0); } }
+      .animate-fade-in-slide-right { animation: fade-in-slide-right 0.4s ease-out forwards; }
+      @keyframes cursor-blink { 50% { opacity: 0; } }
+      .cursor-blink { animation: cursor-blink 1s step-end infinite; }
+      @keyframes typing-dot-bounce {
+        0%, 80%, 100% { transform: scale(0); }
+        40% { transform: scale(1.0); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.17.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

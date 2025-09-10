@@ -1,0 +1,8 @@
+{
+  "name": "Copy of Copy of Quantum AI",
+  "description": "A real-time chat application powered by the Gemini API, developed by Protkarsh. It features a clean, minimal, and responsive UI for seamless conversations with an intelligent AI bot.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
